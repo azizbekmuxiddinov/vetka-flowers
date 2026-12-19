@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vetka — авторские букеты, Ташкент</title>
+<meta name="claude:search" content="A gallery-style website for a luxury florist in Tashkent selling large author bouquets of Dutch roses, peonies, ranunculus and winter arrangements, priced from about 2 to 12 million so'm. Visitors filter the collection by price band and type, open a bouquet to see its photos, price and delivery terms, save favourites and send a request in Telegram, and learn about individual orders. Bone-white design with arched frames, light serif italics, and an olive branch that grows down the page as you scroll. Russian and Uzbek, built to open as a Telegram Mini App.">
+<script async src="https://telegram.org/js/telegram-web-app.js" onload="try{const w=Telegram.WebApp;w.ready();w.expand();w.setHeaderColor&&w.setHeaderColor('#f4f1ec');w.setBackgroundColor&&w.setBackgroundColor('#f4f1ec')}catch(e){}"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ec;--bg2:#ebe6de;--ink:#161512;--soft:#6e6a62;--line:#d9d2c6;--olive:#4f5b2c;--olive2:#7d8a4a;--serif:"Cormorant Garamond",Georgia,serif;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.65 "Jost",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;line-height:1}
+h2{font-size:clamp(46px,6.4vw,96px);font-style:italic}
+a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--olive);outline-offset:4px}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.eb{font-size:13px;font-weight:500;color:var(--olive)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;border-radius:999px;border:0;font-weight:400;font-size:15.5px;text-decoration:none;transition:background .4s,color .4s}
+.btn.k{background:var(--ink);color:var(--bg)}.btn.k:hover{background:var(--olive)}
+.btn.l{box-shadow:inset 0 0 0 1px var(--ink)}.btn.l:hover{background:var(--ink);color:var(--bg)}
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1.4s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.branch{position:fixed;left:clamp(4px,1.4vw,22px);top:0;bottom:0;width:60px;z-index:1;pointer-events:none}
+.branch svg{width:100%;height:100%;overflow:visible}
+.branch path.st{fill:none;stroke:var(--olive);stroke-width:1.6;stroke-linecap:round}
+.branch .lf{fill:var(--olive2);opacity:0;transform-box:fill-box;transform-origin:0 50%;transform:scale(0);transition:opacity .8s,transform .9s cubic-bezier(.34,1.56,.64,1)}
+.branch .lf.on{opacity:.85;transform:scale(1)}
+@media(max-width:900px){.branch{display:none}}
+header{position:fixed;inset:0 0 auto;z-index:40;padding-top:var(--sat);transition:background .5s}
+header.s{background:#f4f1ecdd;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hb{display:flex;align-items:center;gap:22px;height:74px}
+.wm{font:italic 400 30px/1 var(--serif);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.wm svg{width:26px;height:26px;color:var(--olive)}
+nav.t{display:flex;gap:28px;font-size:14.5px}
+nav.t a{text-decoration:none;color:var(--soft);transition:color .3s}nav.t a:hover{color:var(--ink)}
+.lng{display:flex;font-size:13px}
+.lng button{background:none;border:0;min-height:44px;padding:0 6px;color:var(--soft)}
+.lng button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.sel{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center}
+.sel em{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--olive);color:#fff;font:500 11px/20px "Jost";font-style:normal;padding:0 5px;transform:scale(0);transition:transform .3s}
+.sel em.on{transform:scale(1)}
+@media(max-width:860px){nav.t{display:none}}
+</style>
+<div class="branch" aria-hidden="true"><svg id="br" viewBox="0 0 60 1000" preserveAspectRatio="none"></svg></div>
+<header id="hdr"><div class="wrap hb">
+ <a class="wm" href="#top"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 24C10 18 15 11 22 3"/><path d="M10 17c-3 0-5-2-5-5 3 0 5 2 5 5zM15 11c0-3 2-5 5-5 0 3-2 5-5 5zM13 14c3 1 4 4 3 7-3-1-4-4-3-7z" fill="currentColor" fill-opacity=".25"/></svg>Vetka</a>
+ <nav class="t"><a href="#col" data-t="n1">Коллекция</a><a href="#custom" data-t="n2">Индивидуальный заказ</a><a href="#care" data-t="n3">Сервис</a></nav>
+ <div class="lng"><button data-l="ru" aria-pressed="true">RU</button><button data-l="uz" aria-pressed="false">UZ</button></div>
+ <button class="sel" id="selBtn" aria-label="Избранное"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><em id="selN">0</em></button>
+</div></header>
+
+<style>
+.hero{min-height:100svh;display:grid;align-items:center;padding:calc(110px + var(--sat)) 0 70px;position:relative}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(90px,15vw,220px);font-style:italic;letter-spacing:-.02em;line-height:.8;margin-left:-.05em}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(40px);animation:ch 1.6s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes ch{to{opacity:1;transform:none}}
+.hero .tl{font:italic 300 clamp(24px,2.6vw,36px)/1.2 var(--serif);margin:28px 0 0;max-width:22ch;opacity:0;animation:ch 1.6s .8s cubic-bezier(.16,1,.3,1) forwards}
+.hero p.l{max-width:42ch;color:var(--soft);margin:20px 0 0;opacity:0;animation:ch 1.6s 1s cubic-bezier(.16,1,.3,1) forwards}
+.hc{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;opacity:0;animation:ch 1.6s 1.2s cubic-bezier(.16,1,.3,1) forwards}
+.arches{position:relative;height:clamp(460px,72vh,760px)}
+.arch{position:absolute;overflow:hidden;border-radius:999px 999px 6px 6px;background:var(--bg2)}
+.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.6s cubic-bezier(.16,1,.3,1)}
+.hero.go .arch img{transform:scale(1)}
+.a1{right:0;top:0;width:68%;height:92%;clip-path:inset(100% 0 0 0 round 999px 999px 6px 6px);animation:open 1.8s .3s cubic-bezier(.77,0,.18,1) forwards}
+.a2{left:0;bottom:0;width:40%;height:52%;clip-path:inset(100% 0 0 0 round 999px 999px 6px 6px);animation:open 1.8s .7s cubic-bezier(.77,0,.18,1) forwards;box-shadow:0 0 0 10px var(--bg)}
+@keyframes open{to{clip-path:inset(0 0 0 0 round 999px 999px 6px 6px)}}
+.plaque{position:absolute;right:4%;bottom:-2%;background:var(--bg);padding:16px 20px;border-radius:4px;box-shadow:0 20px 40px -24px #0005;opacity:0;animation:ch 1.4s 1.6s forwards;max-width:260px}
+.plaque small{display:block;color:var(--soft);font-size:12.5px}
+.plaque b{font:italic 400 26px/1.1 var(--serif)}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.arches{height:460px;order:-1}.hero{padding-top:calc(96px + var(--sat))}}
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts div div{padding:26px 0}
+.facts b{display:block;font:italic 300 clamp(34px,4vw,54px)/1 var(--serif)}
+.facts span{color:var(--soft);font-size:14px}
+.facts .wrap>div+div{border-left:1px solid var(--line);padding-left:clamp(14px,3vw,40px)}
+@media(max-width:600px){.facts span{font-size:12.5px;display:block;line-height:1.3;margin-top:4px}}
+</style>
+<section class="hero" id="top">
+ <div class="wrap hg">
+  <div>
+   <div class="eb" style="opacity:0;animation:ch 1.4s .2s forwards" data-t="eb">Авторская флористика · Ташкент</div>
+   <h1 aria-label="Vetka"><span style="animation-delay:.25s">V</span><span style="animation-delay:.33s">e</span><span style="animation-delay:.41s">t</span><span style="animation-delay:.49s">k</span><span style="animation-delay:.57s">a</span></h1>
+   <p class="tl" data-t="tl">Букеты, которыми хочется восхищаться</p>
+   <p class="l" data-t="l">Голландские розы, пионы, ранункулюсы и гиацинты в больших объёмных букетах. К каждому — открытка и средство для ухода.</p>
+   <div class="hc"><a class="btn k" href="#col" data-t="cta1">Смотреть коллекцию</a><a class="btn l" href="https://t.me/vetka_flowers" data-t="cta2">Заказать в Telegram</a></div>
+  </div>
+  <div class="arches" id="arches"></div>
+ </div>
+</section>
+<div class="facts"><div class="wrap">
+ <div><div><b>8,3K</b><span data-t="f1">подписчиков в Telegram</span></div></div>
+ <div><div><b id="fN">85</b><span data-t="f2">букетов в коллекции</span></div></div>
+ <div><div><b>+ 2</b><span data-t="f3">открытка и средство для ухода</span></div></div>
+</div></div>
+
+<style>
+#col{padding:clamp(90px,11vw,160px) 0}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:44px}
+.ch p{color:var(--soft);max-width:44ch;margin:16px 0 0}
+.filt{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:46px;position:sticky;top:calc(74px + var(--sat));z-index:5;background:var(--bg)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{background:none;border:0;min-height:44px;padding:0 14px;border-radius:999px;font-size:15px;color:var(--soft);transition:all .3s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg+.seg{border-left:1px solid var(--line);padding-left:20px}
+.sorter{margin-left:auto;background:none;border:0;min-height:44px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px}
+@media(max-width:760px){.filt{position:static}.seg{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;width:100%}.seg::-webkit-scrollbar{display:none}.seg button{flex:none}.seg+.seg{border:0;padding:0}.sorter{margin-left:0}}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:60px clamp(18px,3vw,40px)}
+.gal .card:nth-child(3n+2){margin-top:70px}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .card:nth-child(3n+2){margin-top:0}.gal .card:nth-child(2n){margin-top:60px}}
+@media(max-width:560px){.gal{gap:40px 12px}.gal .card:nth-child(2n){margin-top:36px}}
+.card{cursor:pointer;animation:cin 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes cin{from{opacity:0;transform:translateY(30px)}}
+.card .fr{position:relative;aspect-ratio:3/4.1;border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--bg2)}
+.card .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,1,.3,1),opacity .8s}
+.card .fr img+img{opacity:0}
+.card:hover .fr img{transform:scale(1.05)}.card:hover .fr img+img{opacity:1}
+.card .hr{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:#f4f1ecee;display:grid;place-items:center;transition:transform .3s}
+.card .hr:hover{transform:scale(1.1)}
+.card .hr.on{background:var(--olive);color:#fff}.card .hr.on svg{fill:#fff}
+.card .new{position:absolute;left:50%;top:22px;translate:-50% 0;background:var(--bg);font-size:12px;padding:5px 12px;border-radius:999px;color:var(--olive);font-weight:500;white-space:nowrap}
+.card .m{padding-top:18px}
+.card .cap{font:italic 400 clamp(20px,1.9vw,25px)/1.2 var(--serif);margin:0}
+.card .pr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.card .pr b{font-weight:400;font-size:17px;letter-spacing:.01em}
+.card .pr small{font-size:12.5px;color:var(--olive)}
+@media(max-width:560px){.card .cap{font-size:17px}.card .pr b{font-size:14.5px}.card .pr small{font-size:11.5px}.card .new{font-size:11px;top:14px}.card .hr{width:40px;height:40px;right:8px;bottom:8px}}
+.pn{margin-top:60px;color:var(--soft);font-size:14px}
+</style>
+<section id="col">
+ <div class="wrap">
+  <div class="ch rv"><div><div class="eb" data-t="colE">Коллекция</div><h2 data-t="colH">В наличии и под заказ</h2><p data-t="colP">Каждый букет собран вручную и существует в одном экземпляре. Похожий соберём под ваш повод и бюджет.</p></div></div>
+  <div class="filt"><div class="seg" id="segP" role="group"></div><div class="seg" id="segC" role="group"></div><button class="sorter" id="sorter"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg><span id="sortT"></span></button></div>
+  <div class="gal" id="gal"></div>
+  <p class="pn" data-t="pn">Цена актуальна на момент публикации в канале (ноябрь–декабрь 2026). Наличие уточняйте в Telegram.</p>
+ </div>
+</section>
+
+<style>
+#custom{background:var(--ink);color:var(--bg);padding:clamp(90px,11vw,160px) 0;position:relative;overflow:hidden}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center}
+.duo{position:relative;height:clamp(420px,60vh,640px)}
+.duo .arch{position:absolute;box-shadow:none}
+.duo .d1{left:0;top:0;width:62%;height:86%}
+.duo .d2{right:0;bottom:0;width:46%;height:60%;outline:10px solid var(--ink)}
+.duo img{transform:none}
+#custom h2{color:var(--bg)}
+#custom p{color:#bdb6aa;max-width:44ch}
+.quote{font:italic 300 clamp(24px,2.6vw,34px)/1.3 var(--serif);border-left:1px solid #7d8a4a;padding-left:24px;margin:30px 0;color:var(--bg)}
+.quote small{display:block;font:400 13px "Jost";color:#9c958a;margin-top:10px;font-style:normal}
+#custom .btn.k{background:var(--bg);color:var(--ink)}#custom .btn.k:hover{background:var(--olive2);color:#fff}
+@media(max-width:900px){.cg{grid-template-columns:1fr}.duo{height:420px}}
+</style>
+<section id="custom">
+ <div class="wrap cg">
+  <div class="duo rv"><div class="arch d1"><img src="img/c14025_0.webp" alt="" loading="lazy"></div><div class="arch d2"><img src="img/c14030_0.webp" alt="" loading="lazy"></div></div>
+  <div class="rv"><div class="eb" style="color:var(--olive2)" data-t="cuE">Индивидуальный заказ</div><h2 data-t="cuH">Под ваш повод</h2>
+   <p data-t="cuP">Рождение дочери, предложение, юбилей — расскажите о поводе, любимых цветах и бюджете, и флористы соберут букет или корзину специально для вас.</p>
+   <p class="quote" data-t="cuQ" data-html>«Запрос был на большую корзину в честь рождения дочери — учли все пожелания и создали красоту»<small>из канала Vetka</small></p>
+   <a class="btn k" href="https://t.me/vetka_flowers" data-t="cuB">Обсудить заказ</a></div>
+ </div>
+</section>
+
+<style>
+#care{padding:clamp(90px,11vw,160px) 0}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:50px}
+.ci{padding:34px clamp(10px,2vw,30px) 34px 0}
+.ci+.ci{border-left:1px solid var(--line);padding-left:clamp(14px,2.4vw,34px)}
+.ci svg{width:42px;height:42px;color:var(--olive);stroke-width:1.1}
+.ci h3{font:italic 400 30px/1.1 var(--serif);margin:22px 0 10px}
+.ci p{color:var(--soft);margin:0}
+@media(max-width:860px){.cl{grid-template-columns:1fr}.ci+.ci{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+.final{margin-top:clamp(70px,9vw,120px);text-align:center}
+.final h3{font:italic 300 clamp(40px,6vw,86px)/1 var(--serif)}
+.final .btn{margin-top:30px}
+footer{padding:40px 0 calc(34px + var(--sab));border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+</style>
+<section id="care">
+ <div class="wrap">
+  <div class="rv"><div class="eb" data-t="caE">Сервис</div><h2 data-t="caH">С заботой о деталях</h2></div>
+  <div class="cl">
+   <div class="ci rv"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><h3 data-t="c1h">Из рук в руки</h3><p data-t="c1p">Доставка по Ташкенту лично получателю. Для большинства букетов — бесплатно, условия указаны у каждого.</p></div>
+   <div class="ci rv"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="m4 7 8 6 8-6"/></svg><h3 data-t="c2h">Открытка</h3><p data-t="c2p">Подпишем открытку вашими словами — она уже включена в стоимость.</p></div>
+   <div class="ci rv"><svg class="i" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 9a3 3 0 0 0 3 4h8a3 3 0 0 0 3-4l-5-9V3"/><path d="M7 15h10"/></svg><h3 data-t="c3h">Средство для ухода</h3><p data-t="c3p">Чтобы букет дольше оставался свежим — в подарок к каждому заказу.</p></div>
+  </div>
+  <div class="final rv"><h3 data-t="fiH">Для заказа — напишите нам</h3><a class="btn k" href="https://t.me/vetka_flowers">@vetka_flowers</a></div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Vetka · <span data-t="eb">Авторская флористика · Ташкент</span></span><a href="https://t.me/vetka_flower">t.me/vetka_flower</a></div></footer>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:70;background:#161512a6;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(4px)}
+.scrim.on{opacity:1;pointer-events:auto}
+.pane{position:fixed;z-index:80;background:var(--bg);display:flex;flex-direction:column}
+.drw{top:0;right:0;bottom:0;width:min(440px,100%);transform:translateX(103%);transition:transform .6s cubic-bezier(.16,1,.3,1);padding-top:var(--sat)}
+.drw.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--line)}
+.dh h3{font:italic 400 34px var(--serif)}
+.x{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.dl{flex:1;overflow:auto;padding:6px 24px}
+.di{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.di img{width:64px;height:84px;object-fit:cover;border-radius:999px 999px 3px 3px}
+.di b{font:italic 400 18px/1.2 var(--serif)}.di small{display:block;color:var(--soft)}
+.di button{border:0;background:none;width:44px;height:44px;color:var(--soft)}
+.df{padding:18px 24px calc(18px + var(--sab));border-top:1px solid var(--line);display:grid;gap:10px}
+.df .btn{width:100%}
+.df small{color:var(--soft);text-align:center;font-size:13px}
+.mo{inset:0;opacity:0;pointer-events:none;transition:opacity .5s;overflow:auto}
+.mo.on{opacity:1;pointer-events:auto}
+.mg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:100%}
+.ms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--bg2);height:100dvh;position:sticky;top:0}
+.ms::-webkit-scrollbar{display:none}
+.ms img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.mn{position:absolute;left:20px;bottom:24px;display:flex;gap:8px}
+.mn button{width:48px;height:48px;border-radius:50%;border:0;background:#f4f1ecee;display:grid;place-items:center}
+.mi{padding:calc(40px + var(--sat)) clamp(24px,4vw,60px) calc(40px + var(--sab));display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative}
+.mi .x{position:absolute;top:calc(20px + var(--sat));right:20px}
+.mi h3{font:italic 300 clamp(34px,3.6vw,52px)/1.08 var(--serif)}
+.mi .p{font:400 clamp(28px,2.6vw,36px)/1 var(--serif)}
+.mi dl{margin:0;border-top:1px solid var(--line)}
+.mi dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mi dt{color:var(--soft)}.mi dd{margin:0;text-align:right}
+.mi .acts{display:grid;gap:10px;margin-top:6px}
+@media(max-width:860px){.mg{grid-template-columns:1fr}.ms{height:62vh;position:relative}}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));z-index:95;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;transition:transform .5s cubic-bezier(.34,1.56,.64,1);max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="pane drw" id="drw" aria-hidden="true">
+ <div class="dh"><h3 data-t="sH">Избранное</h3><button class="x" data-close aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="dl" id="dl"></div>
+ <div class="df"><button class="btn k" id="copy" data-t="copy">Скопировать запрос</button><a class="btn l" href="https://t.me/vetka_flowers" data-t="openTg">Открыть @vetka_flowers</a><small data-t="sNote">Вставьте запрос в чат — флорист подтвердит наличие и время доставки.</small></div>
+</aside>
+<div class="pane mo" id="mo" role="dialog" aria-modal="true" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D=[{"id": 14082, "cap": "Без лишних деталей, для любителей белоснежных букетов", "p": 5999000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/14082-0.webp", "img/14082-1.webp"], "d": "2026-12-19"}, {"id": 14081, "cap": "Ароматные White O’hara, нежные ранункулюсы и Vip тюльпаны", "p": 5863000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/14081-0.webp"], "d": "2026-12-19"}, {"id": 14079, "cap": "", "p": 4921000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/14079-0.webp", "img/14079-1.webp"], "d": "2026-12-19"}, {"id": 14077, "cap": "Букет который задает настроение в эти прохладные дни", "p": 6675000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/14077-0.webp", "img/14077-1.webp"], "d": "2026-12-19"}, {"id": 14074, "cap": "Розы которые удивляют", "p": 5790000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/14074-0.webp", "img/14074-1.webp", "img/14074-2.webp"], "d": "2026-12-18"}, {"id": 14072, "cap": "Нежное дуо", "p": 7290000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/14072-0.webp", "img/14072-1.webp"], "d": "2026-12-18"}, {"id": 14070, "cap": "Самый нежный букет дня", "p": 3984000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/14070-0.webp"], "d": ""}, {"id": 14068, "cap": "Когда хочется немного добавить тепла в её день", "p": 2982000, "free": false, "dl": 65000, "av": false, "c": "buk", "img": ["img/14068-0.webp", "img/14068-1.webp"], "d": "2026-12-18"}, {"id": 14067, "cap": "Композиция в наличии", "p": 2411000, "free": false, "dl": 65000, "av": true, "c": "comp", "img": ["img/14067-0.webp"], "d": "2026-12-18"}, {"id": 14066, "cap": "Голубые твидии и голландские пионы, роскошное сочетание", "p": 6936000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/14066-0.webp"], "d": "2026-12-18"}, {"id": 14064, "cap": "Нежное сочетание ранункулюсов, ароматных White O’hara и бруньи", "p": 5138000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/14064-0.webp", "img/14064-1.webp"], "d": "2026-12-18"}, {"id": 14062, "cap": "", "p": 2172000, "free": false, "dl": 65000, "av": true, "c": "buk", "img": ["img/14062-0.webp", "img/14062-1.webp"], "d": "2026-12-17"}, {"id": 14058, "cap": "Розы сорта «Pink mondial» в сочетание роскошных гиацинтов и астильбы", "p": 5903000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/14058-0.webp", "img/14058-1.webp", "img/14058-2.webp"], "d": ""}, {"id": 14055, "cap": "Роскошные ветки нобилиса и ели", "p": 3935000, "free": true, "dl": null, "av": true, "c": "ny", "img": ["img/14055-0.webp", "img/14055-1.webp", "img/14055-2.webp"], "d": "2026-12-17"}, {"id": 14054, "cap": "Композиция с настоящей елью разных видов", "p": 3900000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/14054-0.webp"], "d": "2026-12-17"}, {"id": 14052, "cap": "", "p": 2126000, "free": false, "dl": 65000, "av": true, "c": "buk", "img": ["img/14052-0.webp"], "d": "2026-12-17"}, {"id": 14051, "cap": "Когда все цветы дополняют друг друга", "p": 4988000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/14051-0.webp"], "d": "2026-12-14"}, {"id": 14050, "cap": "Объемный букет в насыщенных цветах, когда хочется выделиться", "p": 6693000, "free": true, "dl": null, "av": true, "c": "ny", "img": ["img/14050-0.webp"], "d": "2026-12-14"}, {"id": 14046, "cap": "Для предпочитающих нежность", "p": 6535000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/14046-0.webp", "img/14046-1.webp"], "d": "2026-12-14"}, {"id": 14044, "cap": "Роскошный объемный букет с ароматными розами White O’hara и сиренью", "p": 7145000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/14044-0.webp", "img/14044-1.webp"], "d": "2026-12-14"}, {"id": 14039, "cap": "Композиция из ели, апельсинов и илексов для вашего пространства", "p": 4760000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/14039-0.webp", "img/14039-1.webp"], "d": ""}, {"id": 14032, "cap": "Как же это красиво", "p": 5954000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/14032-0.webp", "img/14032-1.webp", "img/14032-2.webp"], "d": ""}, {"id": 14027, "cap": "", "p": 2988000, "free": false, "dl": 65000, "av": true, "c": "comp", "img": ["img/14027-0.webp", "img/14027-1.webp", "img/14027-2.webp"], "d": "2026-12-13"}, {"id": 14023, "cap": "Когда праздничная атмосфера передается через композицию", "p": 2987000, "free": false, "dl": 65000, "av": false, "c": "comp", "img": ["img/14023-0.webp", "img/14023-1.webp"], "d": "2026-12-13"}, {"id": 14018, "cap": "Сегодня все самое нежное", "p": 6896000, "free": false, "dl": null, "av": false, "c": "ny", "img": ["img/14018-0.webp", "img/14018-1.webp", "img/14018-2.webp"], "d": ""}, {"id": 14008, "cap": "Белый букет из Голландских роз и мини орхидей", "p": 6324000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/14008-0.webp", "img/14008-1.webp", "img/14008-2.webp"], "d": "2026-12-12"}, {"id": 14005, "cap": "Самый ароматный букет этой недели", "p": 5996000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/14005-0.webp", "img/14005-1.webp"], "d": ""}, {"id": 14004, "cap": "Объемный букет из роскошных цветов в наличии", "p": 8998000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/14004-0.webp"], "d": "2026-12-12"}, {"id": 14001, "cap": "Зимняя нежность из тюльпанов и еловых шишек и гиацинтов", "p": 6896000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/14001-0.webp", "img/14001-1.webp", "img/14001-2.webp"], "d": "2026-12-11"}, {"id": 13999, "cap": "Нежная корзина в составе с дельфиниумами, голландскими розами Pink Mondeal и елью которая задает настроение", "p": 2988000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/13999-0.webp", "img/13999-1.webp"], "d": "2026-12-11"}, {"id": 13996, "cap": "", "p": 5769000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13996-0.webp"], "d": ""}, {"id": 13995, "cap": "Свежесть и нежность в каждом бутоне", "p": 5952000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13995-0.webp"], "d": "2026-12-10"}, {"id": 13990, "cap": "Роскошное сочетание ароматный роз и мини орхидей", "p": 5593000, "free": false, "dl": null, "av": false, "c": "buk", "img": ["img/13990-0.webp"], "d": "2026-12-09"}, {"id": 13989, "cap": "Нежность", "p": 5970000, "free": false, "dl": null, "av": false, "c": "buk", "img": ["img/13989-0.webp"], "d": "2026-12-09"}, {"id": 13984, "cap": "Вывернутые голландские розы Pink Mondeal и дельфиниумы", "p": 3990000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/13984-0.webp", "img/13984-1.webp", "img/13984-2.webp"], "d": "2026-12-08"}, {"id": 13981, "cap": "Кусочек весны в букете", "p": 3799000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13981-0.webp", "img/13981-1.webp"], "d": ""}, {"id": 13980, "cap": "Нежность фаленопсисов и французских роз", "p": 4338000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13980-0.webp"], "d": "2026-12-08"}, {"id": 13977, "cap": "Заснежная композиция из настоящей ели, тюльпанов и ранункулюс", "p": 2823000, "free": false, "dl": 65000, "av": false, "c": "ny", "img": ["img/13977-0.webp", "img/13977-1.webp"], "d": "2026-12-07"}, {"id": 13975, "cap": "Невероятный объем и наполнение", "p": 11829000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13975-0.webp", "img/13975-1.webp"], "d": "2026-12-07"}, {"id": 13968, "cap": "Нежность в каждом бутоне", "p": 4827000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13968-0.webp", "img/13968-1.webp"], "d": ""}, {"id": 13967, "cap": "Объемный букет в составе из самых ароматных цветов", "p": 7586000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13967-0.webp"], "d": "2026-12-06"}, {"id": 13965, "cap": "Для тех, кто простудился, немного солнечного настроения и витамина C от Vetka", "p": 3564000, "free": false, "dl": null, "av": false, "c": "buk", "img": ["img/13965-0.webp", "img/13965-1.webp"], "d": "2026-12-06"}, {"id": 13957, "cap": "Белоснежный букет из белых гортензий и гербер", "p": 2722000, "free": false, "dl": 65000, "av": false, "c": "buk", "img": ["img/13957-0.webp", "img/13957-1.webp", "img/13957-2.webp"], "d": ""}, {"id": 13955, "cap": "Букет который выглядит дорого и эффектно с белоснежными пионами и сиренью", "p": 7194000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13955-0.webp", "img/13955-1.webp"], "d": "2026-12-06"}, {"id": 13954, "cap": "Нежное облако из гортензий, розовых ароматных роз Pink O’hara, голландской сирени и белоснежных орхидей", "p": 6401000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13954-0.webp"], "d": "2026-12-05"}, {"id": 13951, "cap": "Глубокие оттенки наполненные нежностью", "p": 7698000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13951-0.webp", "img/13951-1.webp"], "d": "2026-12-05"}, {"id": 13949, "cap": "Изящное сочетание белого с голубым, без лишних деталей", "p": 5868000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13949-0.webp"], "d": "2026-12-04"}, {"id": 13946, "cap": "Красные Илексы и разновидные ели", "p": 4131000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/13946-0.webp", "img/13946-1.webp", "img/13946-2.webp"], "d": "2026-12-04"}, {"id": 13939, "cap": "Роскошь в каждом бутоне", "p": 3900000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13939-0.webp", "img/13939-1.webp", "img/13939-2.webp"], "d": ""}, {"id": 13938, "cap": "Когда погода описывает наши букеты", "p": 5845000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13938-0.webp"], "d": "2026-12-04"}, {"id": 13932, "cap": "Объёмная композиция в роскошной вазе: выразительные ветви ели, экзотические антуриумы и амариллисы в луковицах, которые уже через пару недель раскроются в полноценные цветы.", "p": 4652000, "free": false, "dl": null, "av": false, "c": "ny", "img": ["img/13932-0.webp", "img/13932-1.webp", "img/13932-2.webp"], "d": ""}, {"id": 13931, "cap": "Объемный букет в составе с голландскими пионами, вип тюльпанами и мини фаленопсисами", "p": 6348000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13931-0.webp"], "d": "2026-12-04"}, {"id": 13930, "cap": "Нежность пионов и ранункулюсов очаровывает", "p": 5970000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13930-0.webp"], "d": "2026-12-04"}, {"id": 13923, "cap": "Европейский букет из грациозных анемон и изысканных роз", "p": 5999000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13923-0.webp", "img/13923-1.webp"], "d": "2026-12-03"}, {"id": 13921, "cap": "Апрель в одном букете", "p": 5270000, "free": false, "dl": null, "av": false, "c": "ny", "img": ["img/13921-0.webp", "img/13921-1.webp"], "d": "2026-12-03"}, {"id": 13917, "cap": "Нежность собранная в одном букете", "p": 5326000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13917-0.webp", "img/13917-1.webp"], "d": "2026-12-03"}, {"id": 13909, "cap": "Апрель в одном букете", "p": 5207000, "free": false, "dl": null, "av": false, "c": "ny", "img": ["img/13909-0.webp", "img/13909-1.webp"], "d": "2026-12-02"}, {"id": 13903, "cap": "Состав: Голландские ранунклюсы, мини орхидеи, скимия, тюльпаны", "p": 4788000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13903-0.webp"], "d": "2026-12-02"}, {"id": 13899, "cap": "", "p": 4943000, "free": false, "dl": null, "av": false, "c": "buk", "img": ["img/13899-0.webp"], "d": "2026-11-29"}, {"id": 13897, "cap": "Прекрасные анемоны, которые делают этот букет особенно красивым", "p": 6826000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13897-0.webp", "img/13897-1.webp"], "d": "2026-11-29"}, {"id": 13895, "cap": "Роскошный букет в осенней палитре", "p": 6294000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13895-0.webp", "img/13895-1.webp"], "d": "2026-11-28"}, {"id": 13893, "cap": "Объемный букет с необычайно красивыми анемонами", "p": 6084000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13893-0.webp", "img/13893-1.webp"], "d": "2026-11-28"}, {"id": 13892, "cap": "Букет который все так любят, без лишних элементов", "p": 5646000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13892-0.webp"], "d": "2026-11-28"}, {"id": 13891, "cap": "Нежное сочетание ароматной розы White O’hara и сирени", "p": 5676000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13891-0.webp"], "d": "2026-11-28"}, {"id": 13889, "cap": "Объемный букет из темных голландских гортензий и нежных ранункулюсов", "p": 6438000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13889-0.webp", "img/13889-1.webp"], "d": "2026-11-28"}, {"id": 13885, "cap": "Роскошный объёмный букет в нежно-розовой гамме с пионами, орхидеями, каллами и воздушными текстурами.", "p": 6192000, "free": false, "dl": null, "av": false, "c": "buk", "img": ["img/13885-0.webp"], "d": "2026-11-28"}, {"id": 13883, "cap": "Нежный и роскошный", "p": 5742000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13883-0.webp", "img/13883-1.webp"], "d": "2026-11-28"}, {"id": 13877, "cap": "Новогоднее настроение уже на нашей витрине", "p": 4794000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13877-0.webp", "img/13877-1.webp"], "d": "2026-11-27"}, {"id": 13875, "cap": "Евро букет из французских роз и илекса", "p": 4496000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/13875-0.webp", "img/13875-1.webp"], "d": "2026-11-26"}, {"id": 13873, "cap": "Нежная композиция в наличии", "p": 3216000, "free": false, "dl": 65000, "av": true, "c": "comp", "img": ["img/13873-0.webp", "img/13873-1.webp"], "d": "2026-11-26"}, {"id": 13867, "cap": "Раскидистая композиция с ароматом весны", "p": 3828000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/13867-0.webp", "img/13867-1.webp"], "d": "2026-11-26"}, {"id": 13866, "cap": "Роскошный состав цветов в одном букете", "p": 6396000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13866-0.webp"], "d": "2026-11-26"}, {"id": 13862, "cap": "Роскошные орхидеи и ароматные розы в сочетание нежных гиацинтов и тюльпан", "p": 6682000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13862-0.webp", "img/13862-1.webp", "img/13862-2.webp"], "d": "2026-11-24"}, {"id": 13850, "cap": "Самый ароматный букет витрины из Голлансдких роз «White O’hara» и ранунклюс", "p": 5535000, "free": false, "dl": null, "av": true, "c": "buk", "img": ["img/13850-0.webp"], "d": ""}, {"id": 13843, "cap": "Какая красота", "p": 6972000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13843-0.webp"], "d": "2026-11-22"}, {"id": 13836, "cap": "Роскошная композиция из ароматных роз White O’hara, акцентных мини фаленопсисов и дельфиниумов", "p": 3748000, "free": false, "dl": 65000, "av": true, "c": "ny", "img": ["img/13836-0.webp", "img/13836-1.webp", "img/13836-2.webp"], "d": "2026-11-22"}, {"id": 13822, "cap": "Ароматный европейский букет из Голландских гиацинтов и тюльпанов", "p": 4512000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13822-0.webp", "img/13822-1.webp"], "d": "2026-11-21"}, {"id": 13819, "cap": "Нежность", "p": 3582000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13819-0.webp", "img/13819-1.webp", "img/13819-2.webp"], "d": "2026-11-21"}, {"id": 13810, "cap": "", "p": 2579000, "free": false, "dl": 65000, "av": true, "c": "comp", "img": ["img/13810-0.webp", "img/13810-1.webp"], "d": "2026-11-20"}, {"id": 13805, "cap": "Объемный букет из нежного состава", "p": 5826000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13805-0.webp", "img/13805-1.webp"], "d": "2026-11-20"}, {"id": 13802, "cap": "Обьемный букет из Голландских пионов и раников", "p": 7974000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13802-0.webp"], "d": "2026-11-19"}, {"id": 13799, "cap": "Ароматный весенний букет", "p": 3264000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13799-0.webp", "img/13799-1.webp", "img/13799-2.webp"], "d": "2026-11-19"}, {"id": 13798, "cap": "Осень в каждом бутоне", "p": 5510000, "free": true, "dl": null, "av": false, "c": "ny", "img": ["img/13798-0.webp"], "d": "2026-11-18"}, {"id": 13797, "cap": "Чистота оттенков", "p": 7314000, "free": true, "dl": null, "av": false, "c": "buk", "img": ["img/13797-0.webp"], "d": "2026-11-18"}, {"id": 13794, "cap": "Нежность и аромат этого букета покоряет", "p": 6138000, "free": true, "dl": null, "av": true, "c": "buk", "img": ["img/13794-0.webp"], "d": "2026-11-17"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+ru:{n1:'Коллекция',n2:'Индивидуальный заказ',n3:'Сервис',eb:'Авторская флористика · Ташкент',tl:'Букеты, которыми хочется восхищаться',l:'Голландские розы, пионы, ранункулюсы и гиацинты в больших объёмных букетах. К каждому — открытка и средство для ухода.',cta1:'Смотреть коллекцию',cta2:'Заказать в Telegram',f1:'подписчиков в Telegram',f2:'букетов в коллекции',f3:'открытка и средство для ухода',colE:'Коллекция',colH:'В наличии и под заказ',colP:'Каждый букет собран вручную и существует в одном экземпляре. Похожий соберём под ваш повод и бюджет.',pn:'Цена актуальна на момент публикации в канале (ноябрь–декабрь 2026). Наличие уточняйте в Telegram.',cuE:'Индивидуальный заказ',cuH:'Под ваш повод',cuP:'Рождение дочери, предложение, юбилей — расскажите о поводе, любимых цветах и бюджете, и флористы соберут букет или корзину специально для вас.',cuQ:'«Запрос был на большую корзину в честь рождения дочери — учли все пожелания и создали красоту»<small>из канала Vetka</small>',cuB:'Обсудить заказ',caE:'Сервис',caH:'С заботой о деталях',c1h:'Из рук в руки',c1p:'Доставка по Ташкенту лично получателю. Для большинства букетов — бесплатно, условия указаны у каждого.',c2h:'Открытка',c2p:'Подпишем открытку вашими словами — она уже включена в стоимость.',c3h:'Средство для ухода',c3p:'Чтобы букет дольше оставался свежим — в подарок к каждому заказу.',fiH:'Для заказа — напишите нам',sH:'Избранное',copy:'Скопировать запрос',openTg:'Открыть @vetka_flowers',sNote:'Вставьте запрос в чат — флорист подтвердит наличие и время доставки.',
+pb:{all:'Любая цена',a:'до 3 млн',b:'3–6 млн',c:'от 6 млн'},cb:{all:'Все',buk:'Букеты',comp:'Композиции',ny:'Зимние'},so:{new:'Новые',lo:'Дешевле',hi:'Дороже'},cur:'сум',fb:'Букет',freeD:'бесплатная доставка',paidD:n=>`доставка ${n}`,askD:'доставка — уточняйте',newL:'сегодня в наличии',avail:'В наличии',order:'Под заказ',st:'Статус',dlv:'Доставка по Ташкенту',inc:'Включено',incV:'открытка, средство для ухода',pubd:'Опубликован',orderB:'Заказать в Telegram',saveB:'В избранное',savedB:'В избранном',empty:'Пока пусто — отмечайте букеты сердечком',add:'Добавлено в избранное',rem:'Убрано из избранного',copied:'Запрос скопирован — вставьте его в чат',fail:'Не удалось скопировать',msg:'Здравствуйте! Интересуют букеты:',one:'Здравствуйте! Интересует букет:',nores:'В этом диапазоне сейчас нет букетов — напишите, соберём под ваш бюджет.',day:'Букет дня'},
+uz:{n1:'Kolleksiya',n2:'Individual buyurtma',n3:'Xizmat',eb:'Mualliflik floristikasi · Toshkent',tl:'Hayratlanarli guldastalar',l:'Gollandiya atirgullari, pionlar, ranunkuluslar va giatsintlar katta hajmli guldastalarda. Har biriga — otkritka va parvarish vositasi.',cta1:'Kolleksiyani ko‘rish',cta2:'Telegramda buyurtma',f1:'Telegram obunachilari',f2:'kolleksiyadagi guldasta',f3:'otkritka va parvarish vositasi',colE:'Kolleksiya',colH:'Mavjud va buyurtmaga',colP:'Har bir guldasta qo‘lda yig‘ilgan va yagona nusxada. O‘xshashini sababingiz va byudjetingizga yig‘ib beramiz.',pn:'Narx kanalda e’lon qilingan paytdagi (2026-yil noyabr–dekabr). Mavjudlikni Telegramda so‘rang.',cuE:'Individual buyurtma',cuH:'Sababingizga mos',cuP:'Qiz tug‘ilishi, sovchilik, yubiley — sabab, sevimli gullar va byudjet haqida ayting, floristlar siz uchun maxsus guldasta yoki savat yig‘ishadi.',cuQ:'«So‘rov qiz tug‘ilishi sharafiga katta savat edi — barcha istaklarni hisobga olib, go‘zallik yaratdik»<small>Vetka kanalidan</small>',cuB:'Buyurtmani muhokama qilish',caE:'Xizmat',caH:'Har bir detalga e’tibor',c1h:'Qo‘ldan qo‘lga',c1p:'Toshkent bo‘ylab shaxsan qabul qiluvchiga. Ko‘pchilik guldastalar uchun — bepul, shartlar har birida ko‘rsatilgan.',c2h:'Otkritka',c2p:'Otkritkaga so‘zlaringizni yozamiz — narxga kiritilgan.',c3h:'Parvarish vositasi',c3p:'Guldasta uzoqroq yangi tursin — har bir buyurtmaga sovg‘a.',fiH:'Buyurtma uchun bizga yozing',sH:'Sevimlilar',copy:'So‘rovni nusxalash',openTg:'@vetka_flowers ni ochish',sNote:'So‘rovni chatga qo‘ying — florist mavjudlik va yetkazish vaqtini tasdiqlaydi.',
+pb:{all:'Har qanday narx',a:'3 mln gacha',b:'3–6 mln',c:'6 mln dan'},cb:{all:'Hammasi',buk:'Guldastalar',comp:'Kompozitsiyalar',ny:'Qishki'},so:{new:'Yangilari',lo:'Arzonroq',hi:'Qimmatroq'},cur:'so‘m',fb:'Guldasta',freeD:'bepul yetkazish',paidD:n=>`yetkazish ${n}`,askD:'yetkazish — so‘rang',newL:'bugun mavjud',avail:'Mavjud',order:'Buyurtmaga',st:'Holat',dlv:'Toshkent bo‘ylab yetkazish',inc:'Kiritilgan',incV:'otkritka, parvarish vositasi',pubd:'E’lon qilingan',orderB:'Telegramda buyurtma',saveB:'Sevimlilarga',savedB:'Sevimlilarda',empty:'Hozircha bo‘sh — guldastalarni yurakcha bilan belgilang',add:'Sevimlilarga qo‘shildi',rem:'Sevimlilardan olindi',copied:'So‘rov nusxalandi — chatga qo‘ying',fail:'Nusxalab bo‘lmadi',msg:'Assalomu alaykum! Quyidagi guldastalar qiziqtiradi:',one:'Assalomu alaykum! Ushbu guldasta qiziqtiradi:',nores:'Bu oraliqda hozir guldasta yo‘q — yozing, byudjetingizga yig‘ib beramiz.',day:'Kun guldastasi'}};
+let L='ru',pb='all',cb='all',so='new',sel=[];
+try{L=localStorage.getItem('vt_l')||'ru';sel=JSON.parse(localStorage.getItem('vt_s')||'[]')}catch(e){}
+const t=k=>T[L][k];
+const num=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ');
+const money=n=>`${num(n)} ${t('cur')}`;
+const cap=d=>d.cap||t('fb');
+const dlv=d=>d.free?t('freeD'):d.dl?t('paidD')(money(d.dl)):t('askD');
+const heart='<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const today=new Date(Date.now()+5*36e5).toISOString().slice(0,10);
+function save(){try{localStorage.setItem('vt_s',JSON.stringify(sel));localStorage.setItem('vt_l',L)}catch(e){}window.claude?.hot?.snapshot?.(()=>({sel,L,pb,cb,so}))}
+
+const d0=D[0];
+$('#arches').innerHTML=`<div class="arch a1"><img src="${d0.img[0]}" alt="" fetchpriority="high"></div><div class="arch a2"><img src="${(D[3]||d0).img[0]}" alt=""></div><div class="plaque" id="plq"></div>`;
+setTimeout(()=>$('.hero').classList.add('go'),200);
+$('#fN').textContent=D.length;
+
+// branch
+function branch(){const s=$('#br');let d='M30 0',y=0,x=30,lv='';for(let i=0;i<14;i++){const ny=y+72,nx=30+(i%2?-12:12);d+=` C${x} ${y+30} ${nx} ${ny-30} ${nx} ${ny}`;const side=i%2?1:-1,lx=nx,ly=ny-30;lv+=`<path class="lf" data-y="${ly/1000}" d="M${lx} ${ly}c${side*10}-10 ${side*24}-8 ${side*30} 2c${-side*10} 8 ${-side*22} 8 ${-side*30}-2z"/>`;x=nx;y=ny}
+ s.innerHTML=`<path class="st" id="brp" d="${d}"/>${lv}`;const p=$('#brp'),L0=p.getTotalLength();p.style.strokeDasharray=L0;p.style.strokeDashoffset=L0;
+ const up=()=>{const f=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));p.style.strokeDashoffset=L0*(1-f);$$('.lf').forEach(l=>l.classList.toggle('on',+l.dataset.y<f))};addEventListener('scroll',up,{passive:true});up()}
+branch();
+
+function renderStatic(){
+ document.documentElement.lang=L==='ru'?'ru':'uz';
+ $$('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v!=='string')return;e.hasAttribute('data-html')?e.innerHTML=v:e.textContent=v});
+ $$('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ const p=t('pb'),c=t('cb');
+ $('#segP').innerHTML=Object.keys(p).map(k=>`<button data-pb="${k}" aria-pressed="${k===pb}">${p[k]}</button>`).join('');
+ $('#segC').innerHTML=Object.keys(c).map(k=>`<button data-cb="${k}" aria-pressed="${k===cb}">${c[k]}</button>`).join('');
+ $('#sortT').textContent=t('so')[so];
+ $('#plq').innerHTML=`<small>${t('day')} · ${dlv(d0)}</small><b>${money(d0.p)}</b>`;
+}
+const inBand=d=>pb==='all'||(pb==='a'&&d.p<3e6)||(pb==='b'&&d.p>=3e6&&d.p<6e6)||(pb==='c'&&d.p>=6e6);
+function renderGal(){
+ let l=D.filter(d=>inBand(d)&&(cb==='all'||d.c===cb));if(so==='lo')l=[...l].sort((a,b)=>a.p-b.p);if(so==='hi')l=[...l].sort((a,b)=>b.p-a.p);
+ $('#gal').innerHTML=l.length?l.map((d,i)=>`<article class="card" data-id="${d.id}" style="animation-delay:${Math.min(i,9)*.06}s"><div class="fr"><img src="${d.img[0]}" alt="${esc(cap(d))}" loading="lazy">${d.img[1]?`<img src="${d.img[1]}" alt="" loading="lazy">`:''}${d.d===today&&d.av?`<span class="new">${t('newL')}</span>`:''}<button class="hr ${sel.includes(d.id)?'on':''}" data-s="${d.id}" aria-label="${t('saveB')}">${heart}</button></div><div class="m"><p class="cap">${esc(cap(d))}</p><div class="pr"><b>${money(d.p)}</b><small>${dlv(d)}</small></div></div></article>`).join(''):`<p style="grid-column:1/-1;text-align:center;color:var(--soft);font:italic 26px var(--serif)">${t('nores')}</p>`;
+}
+function renderSel(){const n=sel.length;$('#selN').textContent=n;$('#selN').classList.toggle('on',n>0);
+ const it=sel.map(id=>D.find(d=>d.id===id)).filter(Boolean);
+ $('#dl').innerHTML=it.length?it.map(d=>`<div class="di"><img src="${d.img[0]}" alt=""><div><b>${esc(cap(d))}</b><small>${money(d.p)}</small></div><button data-s="${d.id}" aria-label="×"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join(''):`<p style="text-align:center;color:var(--soft);font:italic 22px var(--serif);padding:40px 0">${t('empty')}</p>`}
+function tog(id){id=+id;const i=sel.indexOf(id);i<0?sel.push(id):sel.splice(i,1);toast(i<0?t('add'):t('rem'));save();renderSel();$$(`[data-s="${id}"]`).forEach(b=>b.classList.toggle('on',sel.includes(id)));const m=$('#mSave');if(m&&+m.dataset.s===id)m.textContent=sel.includes(id)?t('savedB'):t('saveB')}
+async function cp(txt){try{await navigator.clipboard.writeText(txt);toast(t('copied'));return true}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?t('copied'):t('fail'));return ok}}
+const line=d=>`${cap(d)} — ${money(d.p)} (https://t.me/vetka_flower/${d.id})`;
+function openM(id){const d=D.find(x=>x.id===+id);if(!d)return;
+ const rows=[[t('st'),d.av?t('avail'):t('order')],[t('dlv'),dlv(d)],[t('inc'),t('incV')],[t('pubd'),d.d.split('-').reverse().join('.')]];
+ $('#mo').innerHTML=`<div class="mg"><div style="position:relative"><div class="ms" id="ms">${d.img.map(s=>`<img src="${s}" alt="">`).join('')}</div>${d.img.length>1?`<div class="mn"><button data-g="-1" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button data-g="1" aria-label="Вперёд"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>`:''}</div><div class="mi"><button class="x" data-close aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="eb">Vetka · №${d.id}</div><h3>${esc(cap(d))}</h3><div class="p">${money(d.p)}</div><dl>${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><div class="acts"><a class="btn k" id="mOrder" href="https://t.me/vetka_flowers">${t('orderB')}</a><button class="btn l" id="mSave" data-s="${d.id}">${sel.includes(d.id)?t('savedB'):t('saveB')}</button></div></div></div>`;
+ $('#mo').classList.add('on');$('#mo').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ $('#mOrder').addEventListener('click',()=>{cp(`${t('one')}\n${line(d)}`)});
+ setTimeout(()=>$('#mo [data-close]').focus(),60)}
+function hide(){['#mo','#drw'].forEach(s=>{$(s).classList.remove('on');$(s).setAttribute('aria-hidden','true')});$('#scrim').classList.remove('on');document.body.style.overflow=''}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2100)}
+
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-s]');if(s){e.stopPropagation();tog(s.dataset.s);return}
+ const g=e.target.closest('[data-g]');if(g){const m=$('#ms');m.scrollBy({left:+g.dataset.g*m.clientWidth,behavior:'smooth'});return}
+ const c=e.target.closest('.card');if(c){openM(c.dataset.id);return}
+ const p=e.target.closest('[data-pb]');if(p){pb=p.dataset.pb;$$('[data-pb]').forEach(b=>b.setAttribute('aria-pressed',b===p));renderGal();save();return}
+ const k=e.target.closest('[data-cb]');if(k){cb=k.dataset.cb;$$('[data-cb]').forEach(b=>b.setAttribute('aria-pressed',b===k));renderGal();save();return}
+ const lb=e.target.closest('.lng button');if(lb){L=lb.dataset.l;save();renderStatic();renderGal();renderSel();return}
+ if(e.target.closest('[data-close]')||e.target.id==='scrim')hide();
+});
+$('#sorter').onclick=()=>{so={new:'lo',lo:'hi',hi:'new'}[so];$('#sortT').textContent=t('so')[so];renderGal();save()};
+$('#selBtn').onclick=()=>{$('#drw').classList.add('on');$('#drw').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden'};
+$('#copy').onclick=()=>{const it=sel.map(id=>D.find(d=>d.id===id)).filter(Boolean);if(!it.length)return toast(t('empty'));cp([t('msg'),...it.map((d,i)=>`${i+1}. ${line(d)}`)].join('\n'))};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if($('#mo').classList.contains('on')&&/Arrow(Left|Right)/.test(e.key)){const m=$('#ms');m&&m.scrollBy({left:(e.key==='ArrowRight'?1:-1)*m.clientWidth,behavior:'smooth'})}});
+addEventListener('scroll',()=>$('#hdr').classList.toggle('s',scrollY>30),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+function start(s){if(s&&s.sel){sel=s.sel;L=s.L||L;pb=s.pb||pb;cb=s.cb||cb;so=s.so||so}renderStatic();renderGal();renderSel()}
+const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
